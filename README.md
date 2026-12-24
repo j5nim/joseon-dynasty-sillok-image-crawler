@@ -1,4 +1,4 @@
-# sillok-image-downloader
+# joseon-dynasty-sillok-image-crawler
 
 조선왕조실록 원문 XML(공공데이터포털)에서 원본 이미지 주소를 뽑아서 국사편찬위원회 실록 사이트 이미지를 받는 코드.
 XML이랑 이미지는 용량/저작권 문제로 안 올렸음.
@@ -89,7 +89,7 @@ download_images.py
 | `--failed` | `sillok_failed.csv` | 실패 기록 |
 | `--delay` | `2` | 요청 간격(초) |
 | `--pause` | `60` | 네트워크 에러 나면 쉬는 시간(초) |
-| `--user-agent` | `sillok-image-downloader` | |
+| `--user-agent` | `joseon-dynasty-sillok-image-crawler` | |
 | `--min-free-gb` | `50` | 디스크 남은 용량이 이거보다 적으면 멈춤 |
 
 ## 결과 파일
@@ -116,3 +116,7 @@ download_images.py
   - 서버에 이미지 자체가 없음 9면 (세종실록 35권 24장 등)
   - 네트워크 에러 21면 (다시 돌리면 받아짐)
 - 세조실록 악보(48, 49권 / `2nd_wga_200.xml`)는 국편영인본 정보만 있어서 목록에 안 들어감
+
+## 라이선스
+
+코드는 MIT. XML, 이미지 데이터는 포함하지 않음 (원 출처의 이용 조건을 따름)
