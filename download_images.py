@@ -160,7 +160,7 @@ if __name__ == '__main__':
     parser.add_argument('--failed', default='sillok_failed.csv')
     parser.add_argument('--delay', type=float, default=2, help='요청 간격(초)')
     parser.add_argument('--pause', type=float, default=60, help='네트워크 오류 뒤 쉬는 시간(초)')
-    parser.add_argument('--user-agent', default='sillok-image-downloader')
+    parser.add_argument('--user-agent', default='joseon-dynasty-sillok-image-crawler')
     parser.add_argument('--min-free-gb', type=float, default=50)
     args = parser.parse_args()
 
