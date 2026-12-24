@@ -3,6 +3,15 @@
 조선왕조실록 원문 XML(공공데이터포털)에서 원본 이미지 주소를 뽑아서 국사편찬위원회 실록 사이트 이미지를 받는 코드.
 XML이랑 이미지는 용량/저작권 문제로 안 올렸음.
 
+> **English summary**
+> Scripts to build an image list from the Annals of the Joseon Dynasty (조선왕조실록) source XML
+> published on data.go.kr, and to download the matching original page scans from
+> sillok.history.go.kr (National Institute of Korean History).
+> `build_manifest.py` maps every article to its page image (131,085 pages from 673 XML files),
+> and `download_images.py` fetches them politely (one request at a time, resumable).
+> Covers 태조 (Taejo) to 철종 (Cheoljong). No XML or images are included in this repository.
+> Python 3.8+, standard library only.
+
 ## 데이터
 
 - 원문 XML: 공공데이터포털 `교육부 국사편찬위원회_조선왕조실록 정보_실록원문` (15053647), 20260821 버전 사용
@@ -97,6 +106,31 @@ download_images.py
 - `sillok_image_manifest.csv`: 실록, 코드, 책, 권, 장, 면, 파일명, URL, 근거(기사시작/사이채움), 시작기사수, 첫기사ID
 - `sillok_articles.csv`: 기사ID, XML, 실록, 코드, 책, 권, 장, 면, 시작이미지
 - `sillok_failed.csv`: 시각, 파일명, URL, 이유
+
+예시 (앞부분만, URL은 생략)
+
+`sillok_image_manifest.csv`
+
+| 실록 | 코드 | 책 | 권 | 장 | 면 | 파일명 | 근거 | 시작기사수 | 첫기사ID |
+|---|---|---|---|---|---|---|---|---|---|
+| 태조실록 | aa | 1 | 1 | 1 | A | iaa_d001001a00.jpg | 기사시작 | 1 | waa_000001 |
+| 태조실록 | aa | 1 | 1 | 2 | A | iaa_d001002a00.jpg | 기사시작 | 6 | waa_000003 |
+| 태조실록 | aa | 1 | 1 | 8 | A | iaa_d001008a00.jpg | 사이채움 | 0 | |
+
+`sillok_articles.csv`
+
+| 기사ID | XML | 실록 | 코드 | 책 | 권 | 장 | 면 | 시작이미지 |
+|---|---|---|---|---|---|---|---|---|
+| waa_000001 | 2nd_waa_000.xml | 태조실록 | aa | 1 | 1 | 1 | A | iaa_d001001a00.jpg |
+| waa_000003 | 2nd_waa_000.xml | 태조실록 | aa | 1 | 1 | 2 | A | iaa_d001002a00.jpg |
+
+`sillok_failed.csv`
+
+| 시각 | 파일명 | 이유 |
+|---|---|---|
+| 2026-12-18 19:25:44 | ica_d036001a00.jpg | RemoteDisconnected: Remote end closed connection without response |
+| 2026-12-18 20:53:21 | ida_d035024a00.jpg | 404 |
+| 2026-12-20 05:27:03 | ina_c001007a00.jpg | 건너뜀: 같은 권에서 404가 10번 연속 |
 
 ## 다운로드 관련 메모
 
