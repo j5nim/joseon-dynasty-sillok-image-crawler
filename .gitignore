@@ -1,0 +1,16 @@
+xml/
+*.zip
+sillok_images/
+images_sample/
+damage_analysis/
+*.csv
+*.log
+*_log.txt
+*.part
+__pycache__/
+
+# GitHub에 올리지 않는 스크립트
+sillok_download.py
+sillok_download_all.py
+get_images.py
+RESEARCH.md
